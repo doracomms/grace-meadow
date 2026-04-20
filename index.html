@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing Samples — Dora Nguyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3ED;
+    --warm-white: #FDFAF6;
+    --ink: #1C1A17;
+    --ink-light: #4A4640;
+    --ink-muted: #8C8880;
+    --olive: #5C5E3F;
+    --olive-light: #E8E9DF;
+    --rule: #D8D2C8;
+    --accent: #8B7355;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 80% 20%, rgba(92,94,63,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(139,115,85,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .cover-meta {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .cover-meta-line {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .cover-meta-line strong {
+    color: var(--ink-light);
+    font-weight: 400;
+  }
+
+  .cover-context {
+    margin-top: 64px;
+    max-width: 520px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .cover-context p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.8;
+  }
+
+  .cover-context p + p {
+    margin-top: 12px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 48px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .scroll-hint span {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: scanline 2s ease-in-out infinite 1.5s;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    background: var(--warm-white);
+  }
+
+  /* NAV */
+  .toc {
+    padding: 48px 60px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .toc-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .toc-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .toc-link {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-light);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .toc-link:hover { color: var(--olive); }
+
+  /* EMAIL WRAPPER */
+  .email-section {
+    padding: 80px 60px;
+    border-bottom: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .email-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .email-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .email-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--olive-light);
+    letter-spacing: -0.03em;
+  }
+
+  .email-type {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--olive);
+  }
+
+  /* EMAIL CARD */
+  .email-card {
+    max-width: 620px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .email-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--warm-white);
+  }
+
+  .email-field {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .email-field-label {
+    font-weight: 400;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    width: 56px;
+    flex-shrink: 0;
+  }
+
+  .email-field-value {
+    color: var(--ink-light);
+    font-weight: 300;
+  }
+
+  .email-subject-row {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .email-subject {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .email-body {
+    padding: 36px 32px;
+  }
+
+  .email-body p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  .email-body p:last-child { margin-bottom: 0; }
+
+  .email-body em {
+    font-style: italic;
+    color: var(--ink-light);
+  }
+
+  /* SHORT NOTE */
+  .short-note-section {
+    padding: 80px 60px;
+    background: var(--ink);
+  }
+
+  .short-note-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .short-note-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+
+  .short-note-card {
+    max-width: 620px;
+    background: #242220;
+    border: 1px solid #363330;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .short-note-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid #363330;
+    background: #1C1A17;
+  }
+
+  .short-note-field {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .short-note-field-label {
+    font-weight: 400;
+    color: #5C5A57;
+    letter-spacing: 0.05em;
+    width: 56px;
+    flex-shrink: 0;
+  }
+
+  .short-note-field-value {
+    color: #8C8880;
+    font-weight: 300;
+  }
+
+  .short-note-subject-row {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #363330;
+  }
+
+  .short-note-subject {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .short-note-body {
+    padding: 36px 32px;
+  }
+
+  .short-note-body p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #C8C4BC;
+    margin-bottom: 18px;
+  }
+
+  .short-note-body p:last-child { margin-bottom: 0; }
+
+  .short-note-body em {
+    font-style: italic;
+    color: #8C8880;
+  }
+
+  .short-note-divider {
+    border: none;
+    border-top: 1px solid #363330;
+    margin: 28px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 48px 60px;
+    background: var(--ink);
+    border-top: 1px solid #363330;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: #5C5A57;
+    font-weight: 300;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scanline {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+  }
+
+  @media (max-width: 640px) {
+    .cover, .toc, .email-section, .short-note-section, .footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .cover-title { font-size: 44px; }
+    .email-number { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-eyebrow">Writing Samples · Application</div>
+  <h1 class="cover-title">Dora<br><em>Nguyen</em></h1>
+  <div class="cover-meta">
+    <div class="cover-meta-line"><strong>Applying for:</strong> Editorial Writer / Narrative Lead (Luxury Retreat Brand) — Grace Meadow</div>
+    <div class="cover-meta-line"><strong>Location:</strong> Vietnam (remote)</div>
+  </div>
+  <div class="cover-context">
+    <p>These are emails written for Oasis — a boutique hotel in Huế, Vietnam, currently under construction. Oasis has no open date yet.</p>
+    <p>These emails were sent to subscribers who found the project through Instagram and Substack, and chose to follow the story of something being built. This is what that looks like in practice.</p>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Read samples</span>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOC -->
+  <nav class="toc">
+    <span class="toc-label">Contents</span>
+    <div class="toc-links">
+      <a href="#sample1" class="toc-link">Sample 01 — The thing about rain</a>
+      <a href="#sample2" class="toc-link">Sample 02 — We kept the tree</a>
+      <a href="#sample3" class="toc-link">Sample 03 — I water the concrete</a>
+      <a href="#shortnote" class="toc-link">Short Note</a>
+    </div>
+  </nav>
+
+  <!-- SAMPLE 1 -->
+  <section class="email-section" id="sample1">
+    <div class="email-label">
+      <div class="email-number">01</div>
+      <div class="email-type">Email Sample</div>
+    </div>
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-field"><span class="email-field-label">From</span><span class="email-field-value">Oasis</span></div>
+        <div class="email-field"><span class="email-field-label">To</span><span class="email-field-value">Oasis subscribers — people following the build before the hotel exists</span></div>
+        <div class="email-subject-row">
+          <div class="email-subject">The thing about rain</div>
+        </div>
+      </div>
+      <div class="email-body">
+        <p>The thing about rain.</p>
+        <p>Huế rains like it means it.</p>
+        <p>Not the kind of rain you wait out under an awning. The kind that comes for weeks. That finds every gap, every edge, every decision you made too quickly.</p>
+        <p>When we were building Oasis, someone told me: waterproofing is the thing no one thinks about until it's too late. By then you're not fixing a wall. You're fixing everything behind the wall.</p>
+        <p>So we slowed down.</p>
+        <p>We went over every surface. Every joint. Every place where two materials meet and create an opportunity for water to get in. It took longer than planned. It cost more than budgeted.</p>
+        <p>But I kept thinking: someone is going to sleep in this room on a rainy night in Huế. They're not going to know about this moment. They're just going to feel safe.</p>
+        <p>That's the only standard that made sense to me.</p>
+        <p>Not: does it look good. Not: does it pass inspection.</p>
+        <p><em>Will someone feel safe here on the worst weather night of their trip.</em></p>
+        <p>Most of what we built at Oasis, guests will never see. The waterproofing, the wall thickness, the drainage. The hours spent on things that only matter when something goes wrong.</p>
+        <p>I think that's what care actually looks like — not the visible parts. The parts you do anyway, for someone you haven't met yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE 2 -->
+  <section class="email-section" id="sample2">
+    <div class="email-label">
+      <div class="email-number">02</div>
+      <div class="email-type">Email Sample</div>
+    </div>
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-field"><span class="email-field-label">From</span><span class="email-field-value">Oasis</span></div>
+        <div class="email-field"><span class="email-field-label">To</span><span class="email-field-value">Oasis subscribers — people following the build before the hotel exists</span></div>
+        <div class="email-subject-row">
+          <div class="email-subject">We kept the tree</div>
+        </div>
+      </div>
+      <div class="email-body">
+        <p>We kept the tree.</p>
+        <p>There's an avocado tree on the land. Big, old, not perfectly placed. The kind of tree that complicates a floor plan.</p>
+        <p>My architect looked at it. Measured around it. Came back with three options, all of which involved removing it.</p>
+        <p>I said no.</p>
+        <p>I grew up climbing a tree exactly like this one. Same height, same spread of branches, same feeling of being small and high up at the same time. The kind of tree a child disappears into on a slow afternoon.</p>
+        <p>I couldn't explain that to anyone in a way that sounded reasonable. So I just said: we keep it.</p>
+        <p>And the architect — to his credit — made it work. Adjusted the layout, rethought the sightlines. The building still makes sense. Maybe more sense than before.</p>
+        <p>When guests look out from certain rooms at Oasis, they'll see the avocado tree. And the coconut palms behind it. And something will happen that I can't fully engineer — a feeling of arriving somewhere that existed before them. A place that doesn't need them to be anything.</p>
+        <p>I think that's what people mean when they say they need to <em>get away.</em></p>
+        <p>Not distance from a place. Distance from the version of themselves that has to keep up.</p>
+        <p>The tree stays. It was never mine to cut down.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE 3 -->
+  <section class="email-section" id="sample3">
+    <div class="email-label">
+      <div class="email-number">03</div>
+      <div class="email-type">Email Sample</div>
+    </div>
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-field"><span class="email-field-label">From</span><span class="email-field-value">Oasis</span></div>
+        <div class="email-field"><span class="email-field-label">To</span><span class="email-field-value">Oasis subscribers — people following the build before the hotel exists</span></div>
+        <div class="email-subject-row">
+          <div class="email-subject">I water the concrete every day</div>
+        </div>
+      </div>
+      <div class="email-body">
+        <p>I water the concrete every day.</p>
+        <p>After each pour, the concrete needs to be kept wet. Not for aesthetics. For strength — the cooling process is what makes it hold. Skip it, and the structure looks fine until it doesn't.</p>
+        <p>We have workers who do this. It's their job, not mine.</p>
+        <p>I still show up with the hose.</p>
+        <p>There's something about standing on a floor that doesn't exist yet — that's still curing, still becoming what it's going to be — and watering it like a garden. It's not efficient. It doesn't require me specifically. But I can't seem to hand it off.</p>
+        <p>While I water I think about the pool.</p>
+        <p>A few months from now, someone will swim here. They won't know about the concrete underneath. They won't know about the morning I stood in the early heat, hose in hand, thinking about them before they existed.</p>
+        <p>I think that's the part of building something that no one talks about — the weeks before it's anything. When it's just materials and decisions and a person showing up to do a small, necessary thing that no one will ever see.</p>
+        <p>I have staff. I trust them.</p>
+        <p>I'll probably still be the one watering the concrete.</p>
+        <p>And later, I'll be the one watering the plants.</p>
+        <p>Some things you just don't fully hand over — not because you don't trust anyone else, but because the act of doing it is how you stay connected to why you started.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- SHORT NOTE — dark section -->
+<section class="short-note-section email-section" id="shortnote">
+  <div class="short-note-eyebrow">Short Note — From the Applicant</div>
+  <div class="short-note-card">
+    <div class="short-note-header">
+      <div class="short-note-field"><span class="short-note-field-label">From</span><span class="short-note-field-value">Dora Nguyen</span></div>
+      <div class="short-note-field"><span class="short-note-field-label">To</span><span class="short-note-field-value">Grace Meadow hiring team</span></div>
+      <div class="short-note-subject-row">
+        <div class="short-note-subject">On writing for something that doesn't exist yet</div>
+      </div>
+    </div>
+    <div class="short-note-body">
+      <p>Oasis isn't open yet.</p>
+      <p>But for the past year, I've been writing about it — on Instagram, on Substack. The land. The avocado tree we kept because I grew up climbing one like it. The waterproofing we spent weeks on. The mornings I showed up to water the concrete myself, thinking about a guest who didn't exist yet.</p>
+      <p>People started following. Then messaging.</p>
+      <p><em>"When does it open? I'm already planning. I've been waiting."</em></p>
+      <p>No ads. Just the story of something being built — told honestly, while it was happening.</p>
+      <hr class="short-note-divider">
+      <p>I know what it feels like to make decisions for people you haven't met. To spend two weeks on a wall thickness that no guest will ever think about. To keep a tree that complicates your floor plan because something in you knows it needs to stay.</p>
+      <p>That's not research. That's not empathy as a writing technique. That's what I'm actually doing, right now, in real time — building a place and trying to write about it in a way that makes people feel something before there's anything to show them.</p>
+      <p>That's what I'd bring to Grace Meadow.</p>
+      <p>Not just the ability to write beautifully about a place. But the ability to write from inside the experience of building one — and translate that into something the right reader recognizes in themselves.</p>
+      <hr class="short-note-divider">
+      <p>But I also know that what works for Oasis won't work for Grace Meadow.</p>
+      <p>Oasis is a boutique hotel in Huế. Its readers are people who want somewhere real to land — familiar, human, close enough to reach. I wrote toward that.</p>
+      <p>Grace Meadow is different. The people you're writing for already have places to go. They're not looking for somewhere to stay. They're looking for somewhere that understands what they're carrying — and was built with that in mind.</p>
+      <p>What earns their attention is specificity. A real decision. A real tension. A real reason something was done the way it was done. Not an update on the construction — but what the construction reveals about what this place actually believes.</p>
+      <p>I know how to find that layer. I'm living it with my own hotel.</p>
+      <hr class="short-note-divider">
+      <p>I'm writing this from Vietnam. Grace Meadow is in the US. I won't pretend the distance doesn't exist.</p>
+      <p>But I've spent a year making people across Vietnam emotionally invested in a place they've never seen — through nothing but words sent to an inbox. Distance didn't stop that from working. The right story did.</p>
+      <p>I believe the same is possible for Grace Meadow. And I'd like to be the one writing it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-name">Dora Nguyen</div>
+  <div class="footer-note">Application for Grace Meadow · Editorial Writer / Narrative Lead</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.email-section').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
